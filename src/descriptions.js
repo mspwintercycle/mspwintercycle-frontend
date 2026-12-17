@@ -1,5 +1,4 @@
-"use strict";
-exports.__esModule = true;
+export {};
 // const client = new Client("https://facilmap.org/");
 // client.setPadId("sdfoyPLRyvO9");
 // client.on("linePoints", (lineData) => {
