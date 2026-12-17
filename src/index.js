@@ -51,7 +51,7 @@ const createTimer = (callback, delay) => {
 const heartbeatTimer = createTimer(async function heartbeat() {
     // console.log("Heartbeat");
     try {
-        const response = await fetch("http://localhost:3000/mapcreate/heartbeat", {
+        const response = await fetch("https://mspwintercycle-server-production.up.railway.app/mapcreate/heartbeat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ timestamp: Date.now(), adminId: serverAdminId }),
@@ -72,7 +72,7 @@ mapbutton.addEventListener("click", async function (event) {
     if (mapCreated || iframelist.length != 0) {
         return;
     }
-    const response = await fetch("http://localhost:3000/mapcreate");
+    const response = await fetch("https://mspwintercycle-server-production.up.railway.app/mapcreate");
     if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
     }
@@ -225,7 +225,7 @@ lineform.addEventListener("submit", async function (event) {
         // line.data = { Description: description };
         // line.colour = colorMap.get(selectedCond) as string;
         const gpxString = await client.exportLine({ id: formid, format: "gpx-trk" });
-        const response = await fetch("http://localhost:3000/submitroute", {
+        const response = await fetch("https://mspwintercycle-server-production.up.railway.app/submitroute", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ gpx: gpxString, desc: description, condition: selectedCond }),
