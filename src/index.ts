@@ -32,6 +32,7 @@ const PARTIAL_VAL = "partial";
 const UNPLOWED_VAL = "noplow";
 const NEWMAP_ID = "createmap";
 const NEWMAPDIV_ID = "usermap";
+const SUCCESS_ID = "submitsuccess";
 
 // TODO!!!! ADD A LEGEND ON THIS PAGE
 const FULLYPLOWED_COLOR = "0af907";
@@ -233,6 +234,8 @@ lineform.addEventListener("submit", async function (event) {
     }
     event.preventDefault(); // Prevent page reload
 
+    let success:boolean = true;
+
     // Loop through all the forms that currently exist
     const lineForms = document.querySelectorAll(`[id^="${LINE_DIV_ID}"]`);
     for (const form of lineForms) {
@@ -269,11 +272,22 @@ lineform.addEventListener("submit", async function (event) {
 
         if (!response.ok) {
             console.error("Failed to submit");
+            success = false;
         }        
         // update the bbox, this should fire a bunch of events for linedata in the area.
         // Delete this line from the sandbox map since it was successfully added to the master.
         client.deleteLine({ id: lineClient.id });
     }
+
+    const successdiv = document.getElementById(SUCCESS_ID);
+    const successtext = document.createElement("h2");
+    if (success) {        
+        successtext.textContent = "Success!";
+    } else {
+        successtext.textContent = "FAIL! Please contact mspwintercycle@gmail.com";
+    }
+
+    successdiv?.appendChild(successtext);
 
     clearInterval(timerId);
 
