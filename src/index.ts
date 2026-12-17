@@ -189,7 +189,7 @@ mapbutton.addEventListener("click", async function (event) {
 
     // create iframe
     const mapiframe = document.createElement("iframe");
-    mapiframe.style = "height: 500px; width: 100%; border: none;";
+    mapiframe.style = "height: 100%; width: 100%; border: none;";
     mapiframe.src = `https://facilmap.org/${serverAdminId}`;
     mapiframe.setAttribute("interactive", "true");
 
