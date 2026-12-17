@@ -51,7 +51,7 @@ const createTimer = (callback, delay) => {
 const heartbeatTimer = createTimer(async function heartbeat() {
     // console.log("Heartbeat");
     try {
-        const response = await fetch("https://mspwintercycle-server-production.up.railway.app/mapcreate/heartbeat", {
+        const response = await fetch("http://localhost:3000/mapcreate/heartbeat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ timestamp: Date.now(), adminId: serverAdminId }),
@@ -72,7 +72,7 @@ mapbutton.addEventListener("click", async function (event) {
     if (mapCreated || iframelist.length != 0) {
         return;
     }
-    const response = await fetch("https://mspwintercycle-server-production.up.railway.app/mapcreate");
+    const response = await fetch("http://localhost:3000/mapcreate");
     if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
     }
@@ -162,7 +162,7 @@ mapbutton.addEventListener("click", async function (event) {
     await client.editPad({ adminId: serverAdminId, id: serverReadId, defaultViewId: viewWithId.id });
     // create iframe
     const mapiframe = document.createElement("iframe");
-    mapiframe.style = "height: 100%; width: 100%; border: none;";
+    mapiframe.style = "height: 95%; width: 95%; border: none; margin: 0 auto; display: block;";
     mapiframe.src = `https://facilmap.org/${serverAdminId}`;
     mapiframe.setAttribute("interactive", "true");
     const mapdiv = document.getElementById(NEWMAPDIV_ID);
@@ -225,7 +225,7 @@ lineform.addEventListener("submit", async function (event) {
         // line.data = { Description: description };
         // line.colour = colorMap.get(selectedCond) as string;
         const gpxString = await client.exportLine({ id: formid, format: "gpx-trk" });
-        const response = await fetch("https://mspwintercycle-server-production.up.railway.app/submitroute", {
+        const response = await fetch("http://localhost:3000/submitroute", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ gpx: gpxString, desc: description, condition: selectedCond }),
@@ -285,6 +285,20 @@ function createForm(lineId) {
 }
 ;
 client.on("line", (lineData) => {
+    // Loop through all the forms that currently exist
+    const lineForms = document.querySelectorAll(`[id^="${LINE_DIV_ID}"]`);
+    for (const form of lineForms) {
+        const matches = form.id.match(/(\d+)/);
+        if (matches === null) {
+            console.error("Programming error: form ID does not contain a number.");
+            return;
+        }
+        const existingid = Number(matches[0]);
+        if (lineData.id === existingid) {
+            console.log("Identical line was just added. Do nothing.");
+            return;
+        }
+    }
     lineNum = lineNum + 1;
     // console.log("Line just changed.", lineData, lineNum, client.lines);
     client.updateBbox({ top: lineData.top, bottom: lineData.bottom, left: lineData.left, right: lineData.right, zoom: 1 });

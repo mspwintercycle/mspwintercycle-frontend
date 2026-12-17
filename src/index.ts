@@ -190,7 +190,7 @@ mapbutton.addEventListener("click", async function (event) {
 
     // create iframe
     const mapiframe = document.createElement("iframe");
-    mapiframe.style = "height: 100%; width: 100%; border: none;";
+    mapiframe.style = "height: 95%; width: 95%; border: none; margin: 0 auto; display: block;";
     mapiframe.src = `https://facilmap.org/${serverAdminId}`;
     mapiframe.setAttribute("interactive", "true");
 
@@ -341,6 +341,20 @@ function createForm(lineId: number) {
 
 
 client.on("line", (lineData) => {
+    // Loop through all the forms that currently exist
+    const lineForms = document.querySelectorAll(`[id^="${LINE_DIV_ID}"]`);
+    for (const form of lineForms) {
+        const matches = form.id.match(/(\d+)/);
+        if (matches === null) {
+            console.error("Programming error: form ID does not contain a number.");
+            return;
+        }
+        const existingid = Number(matches[0]);
+        if (lineData.id === existingid) {
+            console.log("Identical line was just added. Do nothing.");
+            return;
+        }
+    }
     lineNum = lineNum + 1;
     // console.log("Line just changed.", lineData, lineNum, client.lines);
     client.updateBbox({ top: lineData.top, bottom: lineData.bottom, left: lineData.left, right: lineData.right, zoom: 1 });
