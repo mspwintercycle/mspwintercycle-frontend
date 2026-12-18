@@ -8,32 +8,29 @@
 </head>
 
 <body>
-  <h1>Instructions</h1>
-  <p>To start, click the button below. This will place a map widget on your screen.
-    It may take 10 seconds or so to load. To start creating your route,
-    click the "Add" button in the map widget and select "Route". You can now start creating the route.
-    Each time you click, it places a point on the map. It might look like you are drawing straight lines,
-    but once you click "finish" in the top right corner, the route will automatically generate based on a bicycle
-    routing.
-    If the route it creates is not accurate to what you did, in the top left corner click "Actions", and "Delete".</p>
-  <p>Pressing "finish" will put a text box and dropdown form beneath the map to indicate trail conditions. If you delete
-    a line,
-    this form will also be deleted. Once you submit, don't leave the page, wait until the lines you drew disappear from
-    the map. Right now, I need to update the main map manually, but your route should be on the main map by the end of
-    the day! Thank you for your patience :)
-  </p>
-  <p>I would recommend making separate lines for each leg of your journey. That will allow you to put individual
-    comments for each section you think requires a report. Adding a line on the map should trigger the creation of the
-    form down below.</p>
-  <p><strong>Once you click "submit," the map window will say that the map has been deleted after about 10 seconds. This
-      is normal. On success, you will see a message above the map window that says "Success!" If it fails, an error
-      message will display.</strong>
-  </p>
-  <p>If you do not like this system and would like to still send me an email, feel free to do so at Email me at <a
-      href="mailto:mspwintercycle@gmail.com">mspwintercycle@gmail.com.</a> I will add the route for you.</p>
-  <p>Lastly, please report any bugs or strange behavior you encounter to the email above! Thank you for your patience
-    and I hope this can be useful for you.</p>
+  <!-- I got this from w3schools -->
+  <!-- Trigger/Open The Modal -->
+   <h2>Click the button below to view instructions on how to submit.</h2>
+  <button id="myBtn">Open instructions</button>
+  <!-- The Modal -->
+  <div id="myModal" class="modal">
+    <!-- Modal content -->
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <span class="desktop">Desktop</span>
+      <span class="mobile">Mobile</span>
+      <p>The video below demonstrates how to add a route to the map. After clicking "add" and "route", clicking on the
+        map adds points and constructs a route once "finish" is clicked. Make sure you type conditions in the form and
+        that "Success" appears on the page.</p>
+      <p>Click the buttons above to switch between desktop
+        and mobile.</p>
+      <video class="sample-webm" autoplay muted playsinline loop controls>
+        <source src="images/desktop.webm" type="video/webm">
+      </video>
+    </div>
+  </div>
   <div id="submitsuccess"></div>
+  <h2>Click the button below to show the map for submission.</h2>
   <button id="createmap" type="button">Start drawing your route by clicking here.</button>
   <div id="usermap"></div>
   <form id="lineform">

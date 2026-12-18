@@ -66,6 +66,9 @@ const heartbeatTimer = createTimer(async function heartbeat() {
 }, 5000);
 // Display a new map
 const mapbutton = document.getElementById(NEWMAP_ID);
+const lineform = document.getElementById(FORM_ID);
+// Hide the submit button until a map is created.
+lineform.hidden = true;
 mapbutton.addEventListener("click", async function (event) {
     // Don't make a new map if we already did
     const iframelist = document.getElementsByTagName("iframe");
@@ -169,6 +172,8 @@ mapbutton.addEventListener("click", async function (event) {
     mapdiv?.appendChild(mapiframe);
     // start heartbeat timer so when the user leaves, we can delete the map from facilmap server
     timerId = heartbeatTimer();
+    // show the submit button now because the user made the map.
+    lineform.hidden = false;
 });
 // function to see if new line intersects with any others
 function checkLine(line) {
@@ -192,7 +197,6 @@ function checkLine(line) {
     console.log("all overlaps:", allOverlaps);
 }
 // Submit event for line form
-const lineform = document.getElementById(FORM_ID);
 lineform.addEventListener("submit", async function (event) {
     // there are no lines
     if (lineNum == 0) {
@@ -321,3 +325,44 @@ client.on("deleteLine", (lineData) => {
 // client.on("linePoints", (lineData) => {
 //     nearbyUserLines.push(lineData);
 // });
+// MODAL WINDOW
+const modal = document.getElementById("myModal");
+// Get the button that opens the modal
+const btn = document.getElementById("myBtn");
+// Get the <span> element that closes the modal
+const close = document.getElementsByClassName("close")[0];
+const desktop = document.getElementsByClassName("desktop")[0];
+const mobile = document.getElementsByClassName("mobile")[0];
+const video = document.getElementsByClassName("sample-webm")[0];
+// When the user clicks the button, open the modal 
+btn.onclick = function () {
+    modal.style.display = "block";
+};
+// When the user clicks on <span> (x), close the modal
+close.onclick = function () {
+    modal.style.display = "none";
+};
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function (event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+};
+let desktopShowing = true;
+desktop.classList.toggle("clicked");
+desktop.onclick = function () {
+    video.src = "images/desktop.webm";
+    if (!desktopShowing) {
+        desktop.classList.toggle("clicked");
+        mobile.classList.toggle("clicked");
+        desktopShowing = true;
+    }
+};
+mobile.onclick = function () {
+    video.src = "images/mobile.webm";
+    if (desktopShowing) {
+        desktop.classList.toggle("clicked");
+        mobile.classList.toggle("clicked");
+        desktopShowing = false;
+    }
+};

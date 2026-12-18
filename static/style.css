@@ -3,3 +3,74 @@ textarea {
   height: 200px;
   text-align: left;
 }
+
+/* w3schools modal window I copied */
+/* The Modal (background) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  box-sizing: border-box;
+  inset: 0;
+  padding: 1rem;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal Content */
+.modal-content {
+  box-sizing: border-box;
+  background-color: #fefefe;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;  
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+/* The Close Button */
+.close,
+.desktop,
+.mobile {
+  color: #aaaaaa;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close {
+  float: right;
+  font-size: 28px;
+}
+
+.desktop,
+.mobile {
+  display: block;
+  text-align: center;
+  font-size: 15px;  
+}
+
+.close:hover,
+.close:focus,
+.desktop:hover,
+.desktop:focus,
+.mobile:hover,
+.mobile:focus,
+.clicked {
+  color: #000;
+  text-decoration: none;
+}
+
+.sample-webm {
+  max-width: 100%;
+  max-height: 75vh;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  touch-action: pan-y;
+}

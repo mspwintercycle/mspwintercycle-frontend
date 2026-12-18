@@ -85,6 +85,9 @@ const heartbeatTimer = createTimer(async function heartbeat() {
 
 // Display a new map
 const mapbutton = document.getElementById(NEWMAP_ID) as HTMLButtonElement;
+const lineform = document.getElementById(FORM_ID) as HTMLFormElement;
+// Hide the submit button until a map is created.
+lineform.hidden = true;
 mapbutton.addEventListener("click", async function (event) {
     // Don't make a new map if we already did
     const iframelist = document.getElementsByTagName("iframe");
@@ -199,6 +202,9 @@ mapbutton.addEventListener("click", async function (event) {
 
     // start heartbeat timer so when the user leaves, we can delete the map from facilmap server
     timerId = heartbeatTimer();
+
+    // show the submit button now because the user made the map.
+    lineform.hidden = false;
 });
 
 // function to see if new line intersects with any others
@@ -226,7 +232,6 @@ function checkLine(line: LinePointsEvent) {
 }
 
 // Submit event for line form
-const lineform = document.getElementById(FORM_ID) as HTMLFormElement;
 lineform.addEventListener("submit", async function (event) {
     // there are no lines
     if (lineNum == 0) {
@@ -234,7 +239,7 @@ lineform.addEventListener("submit", async function (event) {
     }
     event.preventDefault(); // Prevent page reload
 
-    let success:boolean = true;
+    let success: boolean = true;
 
     // Loop through all the forms that currently exist
     const lineForms = document.querySelectorAll(`[id^="${LINE_DIV_ID}"]`);
@@ -263,17 +268,17 @@ lineform.addEventListener("submit", async function (event) {
         // line.typeId = newId;
         // line.data = { Description: description };
         // line.colour = colorMap.get(selectedCond) as string;
-        const gpxString = await client.exportLine({id: formid, format: "gpx-trk"});
+        const gpxString = await client.exportLine({ id: formid, format: "gpx-trk" });
         const response = await fetch("https://mspwintercycle-server-production.up.railway.app/submitroute", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ gpx: gpxString, desc: description, condition: selectedCond}),
+            body: JSON.stringify({ gpx: gpxString, desc: description, condition: selectedCond }),
         });
 
         if (!response.ok) {
             console.error("Failed to submit");
             success = false;
-        }        
+        }
         // update the bbox, this should fire a bunch of events for linedata in the area.
         // Delete this line from the sandbox map since it was successfully added to the master.
         client.deleteLine({ id: lineClient.id });
@@ -281,7 +286,7 @@ lineform.addEventListener("submit", async function (event) {
 
     const successdiv = document.getElementById(SUCCESS_ID);
     const successtext = document.createElement("h2");
-    if (success) {        
+    if (success) {
         successtext.textContent = "Success!";
     } else {
         successtext.textContent = "FAIL! Please contact mspwintercycle@gmail.com";
@@ -380,3 +385,54 @@ client.on("deleteLine", (lineData) => {
 // client.on("linePoints", (lineData) => {
 //     nearbyUserLines.push(lineData);
 // });
+
+// MODAL WINDOW
+const modal = document.getElementById("myModal") as HTMLDivElement;
+
+// Get the button that opens the modal
+const btn = document.getElementById("myBtn") as HTMLButtonElement;
+
+// Get the <span> element that closes the modal
+const close = document.getElementsByClassName("close")[0] as HTMLSpanElement;
+
+const desktop = document.getElementsByClassName("desktop")[0] as HTMLSpanElement;
+const mobile = document.getElementsByClassName("mobile")[0] as HTMLSpanElement;
+const video = document.getElementsByClassName("sample-webm")[0] as HTMLVideoElement;
+
+// When the user clicks the button, open the modal 
+btn.onclick = function () {
+    modal.style.display = "block";
+}
+
+// When the user clicks on <span> (x), close the modal
+close.onclick = function () {
+    modal.style.display = "none";
+}
+
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function (event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+
+let desktopShowing = true;
+desktop.classList.toggle("clicked");
+
+desktop.onclick = function () {
+    video.src = "images/desktop.webm";
+    if (!desktopShowing) {
+        desktop.classList.toggle("clicked");
+        mobile.classList.toggle("clicked");
+        desktopShowing = true;
+    }
+};
+
+mobile.onclick = function () {
+    video.src = "images/mobile.webm";
+    if (desktopShowing) {
+        desktop.classList.toggle("clicked");
+        mobile.classList.toggle("clicked");
+        desktopShowing = false;
+    }    
+};
