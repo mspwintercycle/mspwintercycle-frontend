@@ -243,6 +243,7 @@ lineform.addEventListener("submit", async function (event) {
         client.deleteLine({ id: lineClient.id });
     }
     const successdiv = document.getElementById(SUCCESS_ID);
+    successdiv?.scrollIntoView();
     const successtext = document.createElement("h2");
     if (success) {
         successtext.textContent = "Success!";
