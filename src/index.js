@@ -67,6 +67,8 @@ const heartbeatTimer = createTimer(async function heartbeat() {
 // Display a new map
 const mapbutton = document.getElementById(NEWMAP_ID);
 const lineform = document.getElementById(FORM_ID);
+// Get the button that opens the modal
+const instructionsBtn = document.getElementById("myBtn");
 // Hide the submit button until a map is created.
 lineform.hidden = true;
 mapbutton.addEventListener("click", async function (event) {
@@ -243,7 +245,7 @@ lineform.addEventListener("submit", async function (event) {
         client.deleteLine({ id: lineClient.id });
     }
     const successdiv = document.getElementById(SUCCESS_ID);
-    successdiv?.scrollIntoView();
+    instructionsBtn?.scrollIntoView();
     const successtext = document.createElement("h2");
     if (success) {
         successtext.textContent = "Success!";
@@ -328,15 +330,13 @@ client.on("deleteLine", (lineData) => {
 // });
 // MODAL WINDOW
 const modal = document.getElementById("myModal");
-// Get the button that opens the modal
-const btn = document.getElementById("myBtn");
 // Get the <span> element that closes the modal
 const close = document.getElementsByClassName("close")[0];
 const desktop = document.getElementsByClassName("desktop")[0];
 const mobile = document.getElementsByClassName("mobile")[0];
 const video = document.getElementsByClassName("sample-webm")[0];
 // When the user clicks the button, open the modal 
-btn.onclick = function () {
+instructionsBtn.onclick = function () {
     modal.style.display = "block";
 };
 // When the user clicks on <span> (x), close the modal
